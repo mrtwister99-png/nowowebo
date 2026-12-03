@@ -5,6 +5,9 @@ import { BRAND } from '../lib/colors';
 export const SITE_URL = 'https://www.totujestenebylo.cz';
 export const SITE_NAME = 'ToTuJeštěNebylo.cz';
 
+/** Rozpracovaný web běží pod touto adresou (hlavní stránka je zatím "v rekonstrukci", viz main.tsx). */
+export const BETA_BASE = '/beta';
+
 interface ServiceRoute {
   /** Adresa stránky služby v prohlížeči */
   path: string;

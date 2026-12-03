@@ -162,11 +162,19 @@ interface LoyoHeaderCardProps {
   currentPage: string;
   onOpenQuestionnaire: (serviceId?: ServiceId) => void;
   onNavigateToPage: (page: string) => void;
+  /**
+   * Režim "web v rekonstrukci": zůstane jen tlačítko MENU (sekce jdou procházet, ale nikam nevedou,
+   * funguje jen "Ke stažení") a místo obsahu úvodu se vykreslí children.
+   */
+  construction?: boolean;
+  children?: React.ReactNode;
 }
 
 export const LoyoHeaderCard: React.FC<LoyoHeaderCardProps> = ({
   onOpenQuestionnaire,
   onNavigateToPage,
+  construction = false,
+  children,
 }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [downloadsOpen, setDownloadsOpen] = useState(false);
@@ -288,7 +296,10 @@ export const LoyoHeaderCard: React.FC<LoyoHeaderCardProps> = ({
                               ? `menuItemIn 0.25s ease-out ${80 + i * 50}ms backwards`
                               : `menuItemOut 0.15s ease-in ${(menuItems.length - 1 - i) * 30}ms forwards`,
                           }}
+                          aria-disabled={construction || undefined}
+                          title={construction ? 'Na stránce se pracuje' : undefined}
                           onClick={() => {
+                            if (construction) return; // v rekonstrukci: položka nikam nevede
                             setIsMenuOpen(false);
                             if (item.page !== 'home') {
                               onNavigateToPage(item.page);
@@ -313,7 +324,13 @@ export const LoyoHeaderCard: React.FC<LoyoHeaderCardProps> = ({
                               </div>
                             </div>
                           </div>
-                          <ArrowRight className="w-4 h-4 text-loyo-muted group-hover:text-loyo-text group-hover:translate-x-1 transition-all shrink-0" />
+                          {construction ? (
+                            <span className="text-[10px] font-mono font-bold text-loyo-faint uppercase shrink-0">
+                              Již brzy
+                            </span>
+                          ) : (
+                            <ArrowRight className="w-4 h-4 text-loyo-muted group-hover:text-loyo-text group-hover:translate-x-1 transition-all shrink-0" />
+                          )}
                         </button>
                       ))}
 
@@ -375,6 +392,7 @@ export const LoyoHeaderCard: React.FC<LoyoHeaderCardProps> = ({
               )}
             </div>
 
+            {!construction && (
             <button
               onClick={() => onOpenQuestionnaire()}
               onPointerEnter={(e) => {
@@ -396,11 +414,13 @@ export const LoyoHeaderCard: React.FC<LoyoHeaderCardProps> = ({
               </span>
               <span>DOTAZNÍK</span>
             </button>
+            )}
           </div>
         </div>
       </header>
 
-      {/* OBSAH ÚVODU */}
+      {/* OBSAH ÚVODU (v rekonstrukci místo něj children) */}
+      {construction ? children : (
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 sm:pt-18 pb-8 bg-transparent">
         <div className="relative flex flex-col sm:flex-row items-stretch">
           {/* mem (vrstva se nastavuje konstantou MEME_Z) */}
@@ -627,6 +647,7 @@ export const LoyoHeaderCard: React.FC<LoyoHeaderCardProps> = ({
           </div>
         </div>
       </div>
+      )}
     </div>
   );
 };
