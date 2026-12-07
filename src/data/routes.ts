@@ -79,8 +79,8 @@ export interface DownloadItem {
 export const DOWNLOADS: DownloadItem[] = [
   {
     id: 'fazt',
-    label: 'Klávesnice – FAZT! v1.89.1',
-    href: '/downloads/fazt-1.89.1-release.apk',
+    label: 'Klávesnice – FAZT! v1.09',
+    href: '/downloads/plok.apk',
     note: 'APK • 10 MB',
   },
 ];
