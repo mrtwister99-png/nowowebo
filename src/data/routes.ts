@@ -80,7 +80,7 @@ export const DOWNLOADS: DownloadItem[] = [
   {
     id: 'fazt',
     label: 'Klávesnice – FAZT! v1.09',
-    href: '/downloads/plok.apk',
+    href: '/downloads/app-release.apk',
     note: 'APK • 10 MB',
   },
 ];
