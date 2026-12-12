@@ -80,7 +80,7 @@ export const DOWNLOADS: DownloadItem[] = [
   {
     id: 'fazt',
     label: 'Tomovnice',
-    href: '/downloads/tomovnice-1.172.apk',
+    href: '/downloads/tomovnice-1.173.apk',
     note: 'APK • 10 MB',
   },
 ];
