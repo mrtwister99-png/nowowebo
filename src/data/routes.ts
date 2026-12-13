@@ -78,9 +78,9 @@ export interface DownloadItem {
 
 export const DOWNLOADS: DownloadItem[] = [
   {
-    id: 'fazt',
-    label: 'Tomovnice-1.204',
-    href: '/downloads/tomovnice-1.204.apk',
+    id: 'Tomovnice',
+    label: 'Tomovnice-1.205',
+    href: '/downloads/tomovnice-1.205.apk',
     note: 'APK • 19 MB',
   },
 ];
